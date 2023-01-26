@@ -7,6 +7,9 @@
 * delete interfaces ethernet eth0 address dhcp
 * commit
 * Save
+
+### Moving on to all the configurations
+
 * Configure (Get into configuration mode)
 * set interfaces ethernet eth0 description SEC350-Wan
 * set interfaces ethernet eth1 description Maxwell-Lan
