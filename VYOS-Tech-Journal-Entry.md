@@ -1,7 +1,9 @@
 
-Commands
+## Commands
 * show interfaces (Shows all ethernet and loopback interfaces that are configured)
-The next 3 are only for if you need to delete an interface from the list above.
+
+### The next 3 are only for if you need to delete an interface from the list above.
+
 * delete interfaces ethernet eth0 address dhcp
 * commit
 * Save
