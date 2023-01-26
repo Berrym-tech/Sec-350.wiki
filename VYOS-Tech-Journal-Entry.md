@@ -29,5 +29,5 @@
 * Save
 * exit
 
-
+For VYOS we had to set everything up so that we have the correct IP's, Hostnames and correct pathways so that everything will be able to connect together smoothly.
 
