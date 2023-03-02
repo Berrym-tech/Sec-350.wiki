@@ -113,6 +113,22 @@ Test by pinging google
 * set firewall name WAN-to-LAN enable-default-log
 * set firewall name WAN-to-LAN rule 1 action accept
 * set firewall name WAN-to-LAN rule 1 state established enable
+### Port Forwarding on Fw01
+* set nat destination rule 10 description 'HTTP->WEB01'
+* set nat destination rule 10 destination port '80'
+* set nat destination rule 10 inbound-interface 'eth0'
+* set nat destination rule 10 protocol 'tcp'
+* set nat destination rule 10 translation address '172.16.50.3'
+* set nat destination rule 10 translation port '80'
+* set nat destination rule 20 destination port 22
+* set nat destination rule 20 inbound-interface eth0
+* set nat destination rule 20 protocol tcp
+* set nat destination rule 20 translation address 172.16.50.4
+* set nat destination rule 20 translation port 22
+* set nat destination rule 20 description WAN->JUMP
+* set service ssh listen-address 172.16.150.2
+* del service ssh listen-address 0.0.0.0
+* commit save
 # Web01 --> Nginx
 ### Change the config
 * Set the Network adapter to the DMZ network
