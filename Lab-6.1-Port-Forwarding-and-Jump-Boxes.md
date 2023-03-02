@@ -1,9 +1,9 @@
 
 ## Netplan configuration
 * Configuration should look similar to below:
-* network:
-*   ethernet:
-      ens160:
+ network:
+    ethernet:
+       ens160:
          addresses:
              - <ip adress of machine>
          gateway4: <ip address of dateway>
