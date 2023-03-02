@@ -4,8 +4,8 @@
 * Should look similar to below
 
 *    network:
-       ethernet:
-          ens160:
+*       ethernet:
+*          ens160:
             addresses:
                 - <ip adress of machine>
             gateway4: <ip address of dateway>
