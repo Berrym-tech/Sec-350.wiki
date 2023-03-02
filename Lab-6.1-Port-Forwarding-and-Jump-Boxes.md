@@ -47,5 +47,23 @@ Do the initial setup for the jump box: Set IP, Hostname, change the adapter to t
 * cd /home/maxwell-jump
 * mkdir .ssh
 ## Key-based ssh to the jump box
-
+* In your home directory run the command: mkdir Keys
+* ssh-keygen -f [FILENAME]
+* Go to MGMT01 and login there
+* ssh to rw01
+* copy the key you just created and send it to your jump account
+* ssh into jump
+* create a file jump-maxwell.pub
+* paste the copied key into the new file
+* ssh -i .ssh/jump-maxwell maxwell-jump@10.0.17.121
 ## Agent installation on jump
+### On MGMT01
+* curl -so wazuh-agent-4.3.10.deb https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.3.10-1_amd64.deb 
+* scp wazuh-agent-4.3.10.deb maxwell@172.16.50.4:
+### On Jump
+* sudo su
+* WAZUH_MANAGER='172.16.200.10' WAZUH_AGENT_GROUP='linux' dpkg -i ./wazuh-agent-4.3.10.deb
+* systemctl daemon-reload
+* systemctl enable wazuh-agent
+* systemctl start wazuh-agent
+
