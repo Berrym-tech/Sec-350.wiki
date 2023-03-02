@@ -14,13 +14,26 @@
        version 2
 ## Port Forwarding and firewall adjustments for vyos
 ### Port Forwarding on Fw01
-*   set nat destination rule 10 description 'HTTP->WEB01'
-*   set nat destination rule 10 destination port '80'
-*   set nat destination rule 10 inbound-interface 'eth0'
-*   set nat destination rule 10 protocol 'tcp'
-*   set nat destination rule 10 translation address '172.16.50.3'
-*   set nat destination rule 10 translation port '80'
+* set nat destination rule 10 description 'HTTP->WEB01'
+* set nat destination rule 10 destination port '80'
+* set nat destination rule 10 inbound-interface 'eth0'
+* set nat destination rule 10 protocol 'tcp'
+* set nat destination rule 10 translation address '172.16.50.3'
+* set nat destination rule 10 translation port '80'
+* set nat destination rule 20 destination port 22
+* set nat destination rule 20 inbound-interface eth0
+* set nat destination rule 20 protocol tcp
+* set nat destination rule 20 translation address 172.16.50.4
+* set nat destination rule 20 translation port 22
+* set nat destination rule 20 description WAN->JUMP
+* commit save
+### Firewall Adjustments
+* set service ssh listen-address 172.16.150.2
+* del service ssh listen-address 0.0.0.0
+* show service
+* commit save
+## Creation of a passwordless user on jump
 
-Creation of a passwordless user on jump
-Key-based ssh to the jump box
-Agent installation on jump
+## Key-based ssh to the jump box
+
+## Agent installation on jump
