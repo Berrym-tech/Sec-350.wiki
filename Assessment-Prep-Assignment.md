@@ -57,6 +57,7 @@ Test by pinging google
 * set service dns forwarding listen-address '172.16.200.2'
 * set service dns forwarding system
 * set service ssh listen-address '0.0.0.0'
+* commit save
 ### Zone Policy Commands
 * set zone-policy zone WAN interface eth0
 * set zone-policy zone DMZ interface eth1
@@ -67,6 +68,7 @@ Test by pinging google
 * set zone-policy zone LAN from WAN firewall name WAN-to-LAN
 * set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN
 * set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+* commit save
 ### DMZ-to-LAN rules
 * set firewall name DMZ-to-LAN default-action drop
 * set firewall name DMZ-to-LAN enable-default-log
@@ -77,11 +79,13 @@ Test by pinging google
 * set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10
 * set firewall name DMZ-to-LAN rule 10 destination port 1514,1515
 * set firewall name DMZ-to-LAN rule 10 protocol TCP
+* commit save
 ### DMZ-to-WAN rules
 * set firewall name DMZ-to-WAN default-action drop
 * set firewall name DMZ-to-WAN enable-default-log
 * set firewall name DMZ-to-WAN rule 1 action accept
 * set firewall name DMZ-to-WAN rule 1 state established enable
+* commit save
 ### LAN-to-DMZ rules
 * set firewall name LAN-to-DMZ default-action drop
 * set firewall name LAN-to-DMZ enable-default-log
@@ -100,23 +104,34 @@ Test by pinging google
 * set firewall name LAN-to-WAN default-action drop
 * set firewall name LAN-to-WAN enable-default-log
 * set firewall name LAN-to-WAN rule 1 action accept
+* commit save
 ### WAN-to-DMZ rules
 * set firewall name WAN-to-DMZ default-action drop
 * set firewall name WAN-to-DMZ enable-default-log
+* set firewall name WAN-to-DMZ rule 1 action accept
+* set firewall name WAN-to-DMZ  rule 1 state established enable
 * set firewall name WAN-to-DMZ rule 10 action accept
 * set firewall name WAN-to-DMZ rule 10 description 'Allow http from WAN to DMZ'
 * set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3
 * set firewall name WAN-to-DMZ rule 10 destination port 80
 * set firewall name WAN-to-DMZ rule 10 protocol TCP
+* set firewall name WAN-to-DMZ rule 20 action accept
+* set firewall name WAN-to-DMZ rule 20 description 'Allow SSH from WAN to DMZ'
+* set firewall name WAN-to-DMZ rule 20 destination address 172.16.50.4
+* set firewall name WAN-to-DMZ rule 20 destination port 22
+* set firewall name WAN-to-DMZ rule 20 protocol tcp
+* commit save
 ### WAN-to-LAN rules
 * set firewall name WAN-to-LAN default-action drop
 * set firewall name WAN-to-LAN enable-default-log
 * set firewall name WAN-to-LAN rule 1 action accept
 * set firewall name WAN-to-LAN rule 1 state established enable
+* commit save
 ### LAN-to-WAN rules
 * set firewall name LAN-to-WAN default-action drop
 * set firewall name LAN-to-WAN enable-default-log
 * set firewall name LAN-to-WAN rule 1 action accept
+* commit save
 ### Port Forwarding on Fw01
 * set nat destination rule 10 description 'HTTP->WEB01'
 * set nat destination rule 10 destination port '80'
