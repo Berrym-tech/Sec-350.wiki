@@ -5,7 +5,7 @@
 
 *    network:
 *       ethernet:
-*          ens160:
+          ens160:
             addresses:
                 - <ip adress of machine>
             gateway4: <ip address of dateway>
