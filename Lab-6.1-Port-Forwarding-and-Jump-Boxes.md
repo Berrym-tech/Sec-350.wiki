@@ -33,7 +33,19 @@
 * show service
 * commit save
 ## Creation of a passwordless user on jump
-
+Do the initial setup for the jump box: Set IP, Hostname, change the adapter to the DMZ network and whatever else must be done so that your VM is properly set up.
+* sudo su
+* vi /etc/netplan/00-installer-config.yaml
+* vi /etc/hostname
+* netplan try
+* passwd champuser (Change champusers password)
+* adduser maxwell
+* usermod -aG sudo maxwell
+* reboot
+* Login and get into root
+* useradd -mk /etc/skel -s /bin/bash -d /home/maxwell-jump maxwell-jump
+* cd /home/maxwell-jump
+* mkdir .ssh
 ## Key-based ssh to the jump box
 
 ## Agent installation on jump
