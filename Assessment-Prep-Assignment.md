@@ -105,6 +105,11 @@ Test by pinging google
 * set firewall name LAN-to-WAN enable-default-log
 * set firewall name LAN-to-WAN rule 1 action accept
 * commit save
+### LAN-to-WAN rules
+* set firewall name LAN-to-WAN default-action drop
+* set firewall name LAN-to-WAN enable-default-log
+* set firewall name LAN-to-WAN rule 1 action accept
+* commit save
 ### WAN-to-DMZ rules
 * set firewall name WAN-to-DMZ default-action drop
 * set firewall name WAN-to-DMZ enable-default-log
@@ -126,11 +131,6 @@ Test by pinging google
 * set firewall name WAN-to-LAN enable-default-log
 * set firewall name WAN-to-LAN rule 1 action accept
 * set firewall name WAN-to-LAN rule 1 state established enable
-* commit save
-### LAN-to-WAN rules
-* set firewall name LAN-to-WAN default-action drop
-* set firewall name LAN-to-WAN enable-default-log
-* set firewall name LAN-to-WAN rule 1 action accept
 * commit save
 ### Port Forwarding on Fw01
 * set nat destination rule 10 description 'HTTP->WEB01'
