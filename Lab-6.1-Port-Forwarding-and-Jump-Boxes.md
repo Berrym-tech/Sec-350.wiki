@@ -2,7 +2,7 @@
 ## Netplan configuration
 * Configuration should look similar to below:
 * network:
-    ethernet:
+*   ethernet:
       ens160:
          addresses:
              - <ip adress of machine>
