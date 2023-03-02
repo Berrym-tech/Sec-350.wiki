@@ -1,5 +1,7 @@
 
 ## Netplan configuration
+* sudo vi /etc/netplan/00-installer-config.yaml
+
  network:
     ethernet:
        ens160:
