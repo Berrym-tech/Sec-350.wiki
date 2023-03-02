@@ -1,6 +1,5 @@
 
 ## Netplan configuration
-* Configuration should look similar to below:
  network:
     ethernet:
        ens160:
