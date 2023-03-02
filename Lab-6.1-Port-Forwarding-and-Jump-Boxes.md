@@ -4,7 +4,7 @@
 * Should look similar to below
 
     network:
-*       ethernet:
+       ethernet:
           ens160:
             addresses:
                 - <ip adress of machine>
