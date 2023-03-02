@@ -27,6 +27,19 @@ Go into the config file and comment out
 * nano /etc/rsyslog.conf
 * cat /var/log/syslog | grep whattimeisit
 * logger -t test timelonweb01
+### Creating a keypair
+* Login to maxwell
+* cd /home/maxwell
+* mkdir keys
+* ssh-keygen -C "Traveler jump keys"
+* File in which to save the Key: /home/maxwell/keys/Maxwell-Key
+## Move to MGMT01
+SSH into Traveler
+* ssh maxwell@10.0.17.21
+* copy public key onto a file on your computer
+SSH into Jump
+* ssh maxwell@172.16.50.4
+* nano Maxwell.pub
 # FW01 --> Edge01
 ### Change the config
 * Set the Network adapter to all the networks (Wan on Adapter 1, LAN on adapter 3 and DMZ on adapter 2)
