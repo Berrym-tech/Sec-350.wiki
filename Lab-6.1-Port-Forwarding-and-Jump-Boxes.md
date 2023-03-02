@@ -3,7 +3,7 @@
 * sudo vi /etc/netplan/00-installer-config.yaml
 * Should look similar to below
 
-*    network:
+    network:
 *       ethernet:
           ens160:
             addresses:
