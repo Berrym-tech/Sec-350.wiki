@@ -1,6 +1,7 @@
 
 ## Netplan configuration
 * sudo vi /etc/netplan/00-installer-config.yaml
+* Should look similar to below
 
    network:
       ethernet:
