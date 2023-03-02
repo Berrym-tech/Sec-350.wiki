@@ -2,7 +2,9 @@
 ### Change the config
 * Set the Network adapter to the WAN network
 * Login using the champuser login
-### Config Commands
+* Set a static route to 10.0.17.121 (may be deleted later)(If there is a problem delete this static route)
+* Network address should be 172.16.50.0/29
+### Config Startup Commands
 * Passwd (Change the users password)
 * sudo su
 * adduser Maxwell
@@ -14,6 +16,17 @@
 * Gateway: 10.0.17.2
 * DNS: 10.0.17.2
 * ip a
+### Commands for Date and Time
+* Date
+* logger -t test whattimeisit
+* sudo cat /var/log/syslog | grep whattimeisit
+Go into the config file and comment out 
+* $ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
+* systemctl restart rsyslog
+* sudo -i
+* nano /etc/rsyslog.conf
+* cat /var/log/syslog | grep whattimeisit
+* logger -t test timelonweb01
 # FW01 --> Edge01
 ### Change the config
 * Set the Network adapter to all the networks (Wan on Adapter 1, LAN on adapter 3 and DMZ on adapter 2)
