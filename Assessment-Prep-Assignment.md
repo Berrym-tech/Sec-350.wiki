@@ -1,4 +1,4 @@
-## RW01 --> Traveler
+# RW01 --> Traveler
 ### Change the config
 * Set the Network adapter to the WAN network
 * Login using the champuser login
