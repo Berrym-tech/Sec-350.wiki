@@ -174,10 +174,4 @@ Test by pinging google
 * set service ssh listen-address 172.16.150.2
 * del service ssh listen-address 0.0.0.0
 * commit save
-# Web01 --> Nginx
-### Change the config
-* Set the Network adapter to the DMZ network
-### Config Commands
-
-# DHCP Server on LAN
 
